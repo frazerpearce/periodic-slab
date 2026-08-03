@@ -1,3 +1,5 @@
+from numbers import Integral
+
 import numpy as np
 
 
@@ -15,10 +17,18 @@ def cube_to_slab(x, y, z, a, b):
     y = np.asarray(y, dtype=np.float64)
     z = np.asarray(z, dtype=np.float64)
 
+    if (
+        not isinstance(a, Integral)
+        or isinstance(a, (bool, np.bool_))
+        or not isinstance(b, Integral)
+        or isinstance(b, (bool, np.bool_))
+        or a <= 0
+        or b <= 0
+    ):
+        raise ValueError("a and b must be positive integers")
+
     a = int(a)
     b = int(b)
-    if a <= 0 or b <= 0:
-        raise ValueError("a and b must be positive integers")
 
     ab = a * b
 
