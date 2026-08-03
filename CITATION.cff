@@ -3,6 +3,6 @@ title: "Periodic slab reparameterisation utility"
 authors:
   - family-names: Pearce
     given-names: Frazer
-version: 0.1.0
-date-released: 2026-02-09
+version: 0.1.1
+date-released: 2026-08-03
 license: MIT
